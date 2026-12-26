@@ -11,8 +11,9 @@ enum ParcelStatus {
   final String label;
 
   /// Дараагийн төлөв, сүүлийн төлөвт null.
-  ParcelStatus? get next =>
-      index + 1 < ParcelStatus.values.length ? ParcelStatus.values[index + 1] : null;
+  ParcelStatus? get next => index + 1 < ParcelStatus.values.length
+      ? ParcelStatus.values[index + 1]
+      : null;
 
   static ParcelStatus fromName(String name) =>
       ParcelStatus.values.firstWhere((s) => s.name == name);

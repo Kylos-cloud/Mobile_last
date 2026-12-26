@@ -14,16 +14,16 @@ class StatusHistory {
   final DateTime changedAt;
 
   factory StatusHistory.fromMap(Map<String, Object?> map) => StatusHistory(
-        id: map['id'] as int?,
-        parcelId: map['parcel_id'] as int,
-        status: ParcelStatus.fromName(map['status'] as String),
-        changedAt: DateTime.parse(map['changed_at'] as String),
-      );
+    id: map['id'] as int?,
+    parcelId: map['parcel_id'] as int,
+    status: ParcelStatus.fromName(map['status'] as String),
+    changedAt: DateTime.parse(map['changed_at'] as String),
+  );
 
   Map<String, Object?> toMap() => {
-        if (id != null) 'id': id,
-        'parcel_id': parcelId,
-        'status': status.name,
-        'changed_at': changedAt.toIso8601String(),
-      };
+    if (id != null) 'id': id,
+    'parcel_id': parcelId,
+    'status': status.name,
+    'changed_at': changedAt.toIso8601String(),
+  };
 }

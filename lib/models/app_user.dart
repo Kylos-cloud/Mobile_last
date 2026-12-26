@@ -16,18 +16,18 @@ class AppUser {
   final UserRole role;
 
   factory AppUser.fromMap(Map<String, Object?> map) => AppUser(
-        id: map['id'] as int?,
-        name: map['name'] as String,
-        phone: map['phone'] as String,
-        passwordHash: map['password_hash'] as String,
-        role: UserRole.fromName(map['role'] as String),
-      );
+    id: map['id'] as int?,
+    name: map['name'] as String,
+    phone: map['phone'] as String,
+    passwordHash: map['password_hash'] as String,
+    role: UserRole.fromName(map['role'] as String),
+  );
 
   Map<String, Object?> toMap() => {
-        if (id != null) 'id': id,
-        'name': name,
-        'phone': phone,
-        'password_hash': passwordHash,
-        'role': role.name,
-      };
+    if (id != null) 'id': id,
+    'name': name,
+    'phone': phone,
+    'password_hash': passwordHash,
+    'role': role.name,
+  };
 }

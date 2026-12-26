@@ -8,8 +8,11 @@ void main() {
     expect(hash.length, 64); // SHA-256 нь 64 тэмдэгттэй hex
   });
 
-  test('same password gives same hash, different password gives different hash', () {
-    expect(hashPassword('secret1'), hashPassword('secret1'));
-    expect(hashPassword('secret1'), isNot(hashPassword('secret2')));
-  });
+  test(
+    'same password gives same hash, different password gives different hash',
+    () {
+      expect(hashPassword('secret1'), hashPassword('secret1'));
+      expect(hashPassword('secret1'), isNot(hashPassword('secret2')));
+    },
+  );
 }

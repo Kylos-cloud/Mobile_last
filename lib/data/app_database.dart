@@ -23,6 +23,12 @@ class AppDatabase {
     return _db!;
   }
 
+  /// Санг хаана. Тестэд шинэ сан нээхийн өмнө дуудна.
+  Future<void> close() async {
+    await _db?.close();
+    _db = null;
+  }
+
   Future<Database> _open() async {
     return openDatabase(
       join(await getDatabasesPath(), DbSchema.dbName),
