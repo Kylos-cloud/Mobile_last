@@ -9,12 +9,21 @@ flutter pub get
 flutter run
 ```
 
+## Админы туршилтын бүртгэл
+
+Өгөгдлийн сан анх үүсэхэд автоматаар нэмэгдэнэ.
+
+| Утас | Нууц үг |
+|---|---|
+| 99999999 | admin123 |
+
 ## Хавтасны бүтэц
 
 ```
 lib/
   models/   # AppUser, Parcel, StatusHistory, ParcelStatus, UserRole
-  data/     # SQLite схем, repository
+  data/     # SQLite схем, өгөгдлийн сан нээх, repository
+  utils/    # нууц үг hash хийх гэх мэт туслах функцууд
   main.dart
 test/
 ```
