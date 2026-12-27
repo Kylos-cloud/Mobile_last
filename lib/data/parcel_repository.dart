@@ -107,7 +107,8 @@ JOIN users u ON u.id = p.user_id''';
 
   /// Ачаа нэмэх. Ачаа ба анхны түүхийг нэг transaction-д бичнэ:
   /// аль нэг нь бүтэлгүйтвэл хоёулаа хадгалагдахгүй.
-  Future<void> addParcel(
+  /// Шинэ ачааны id-г буцаана (Firebase руу хуулахад хэрэгтэй).
+  Future<int> addParcel(
     int userId,
     String trackCode,
     String description,
@@ -125,7 +126,7 @@ JOIN users u ON u.id = p.user_id''';
     );
 
     final db = await _db;
-    await db.transaction((txn) async {
+    return db.transaction((txn) async {
       final parcelId = await txn.insert('parcels', parcel.toMap());
       final history = StatusHistory(
         parcelId: parcelId,
@@ -133,6 +134,7 @@ JOIN users u ON u.id = p.user_id''';
         changedAt: now,
       );
       await txn.insert('status_history', history.toMap());
+      return parcelId;
     });
   }
 

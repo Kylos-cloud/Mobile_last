@@ -1,5 +1,4 @@
-/// Оюутны кодын сүүлийн цифр. Өөрийн кодоор солиорой!
-const studentCodeLastDigit = 0;
+const studentCodeLastDigit = 4;
 
 /// Хамгийн бага үнэ (₮).
 const minPrice = 3000;

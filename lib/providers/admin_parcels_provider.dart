@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../data/cloud_sync.dart';
 import '../data/parcel_repository.dart';
 import '../models/parcel.dart';
 import '../models/parcel_status.dart';
@@ -8,9 +9,10 @@ import '../utils/app_exception.dart';
 
 /// Админы бүх ачааны жагсаалт, хайлт, шүүлт, тоо.
 class AdminParcelsProvider extends ChangeNotifier {
-  AdminParcelsProvider(this._repo);
+  AdminParcelsProvider(this._repo, this._cloud);
 
   final ParcelRepository _repo;
+  final CloudSync _cloud; // Firebase руу хуулна
 
   List<Parcel> _parcels = [];
   Map<ParcelStatus, int> _counts = {};
@@ -60,6 +62,7 @@ class AdminParcelsProvider extends ChangeNotifier {
   Future<String?> setWeight(int parcelId, double weightKg) async {
     try {
       await _repo.setWeight(parcelId, weightKg);
+      await _cloud.saveParcel(parcelId, isOwner: false);
       await load();
       return null;
     } on AppException catch (e) {
@@ -70,6 +73,7 @@ class AdminParcelsProvider extends ChangeNotifier {
   Future<String?> advanceStatus(int parcelId) async {
     try {
       await _repo.advanceStatus(parcelId);
+      await _cloud.saveParcel(parcelId, isOwner: false);
       await load();
       return null;
     } on AppException catch (e) {

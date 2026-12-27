@@ -19,4 +19,11 @@ void main() {
     expect(tariffFor(0), 2500);
     expect(tariffFor(7), 3200);
   });
+
+  // Миний тариф: код 23B1NUM1414, сүүлийн цифр 4.
+  test('my tariff is 2900 per kg', () {
+    expect(tariffPerKg, 2900);
+    expect(calculatePrice(2.5, tariffPerKg), 7250);
+    expect(calculatePrice(1, tariffPerKg), 3000); // 2900 < 3000 тул доод үнэ
+  });
 }

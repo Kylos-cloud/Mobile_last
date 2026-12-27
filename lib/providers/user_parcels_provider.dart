@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../data/cloud_sync.dart';
 import '../data/parcel_repository.dart';
 import '../models/parcel.dart';
 import '../models/parcel_status.dart';
@@ -8,9 +9,10 @@ import '../utils/app_exception.dart';
 
 /// Хэрэглэгчийн өөрийн ачаануудын төлөв.
 class UserParcelsProvider extends ChangeNotifier {
-  UserParcelsProvider(this._repo);
+  UserParcelsProvider(this._repo, this._cloud);
 
   final ParcelRepository _repo;
+  final CloudSync _cloud; // Firebase руу хуулна
 
   List<Parcel> _parcels = [];
   bool _isLoading = true;
@@ -66,7 +68,8 @@ class UserParcelsProvider extends ChangeNotifier {
     String description,
   ) async {
     try {
-      await _repo.addParcel(userId, trackCode, description);
+      final parcelId = await _repo.addParcel(userId, trackCode, description);
+      await _cloud.saveParcel(parcelId, isOwner: true);
       await load(userId);
       return null;
     } on AppException catch (e) {
@@ -82,6 +85,7 @@ class UserParcelsProvider extends ChangeNotifier {
   ) async {
     try {
       await _repo.updateParcel(parcelId, userId, trackCode, description);
+      await _cloud.saveParcel(parcelId, isOwner: true);
       await load(userId);
       return null;
     } on AppException catch (e) {
@@ -92,6 +96,7 @@ class UserParcelsProvider extends ChangeNotifier {
   Future<String?> deleteParcel(int parcelId, int userId) async {
     try {
       await _repo.deleteParcel(parcelId, userId);
+      await _cloud.deleteParcel(parcelId);
       await load(userId);
       return null;
     } on AppException catch (e) {
